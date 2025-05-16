@@ -1,0 +1,16 @@
+{
+  "name": "garden-planner",
+  "version": "1.0.0",
+  "description": "A web application for planning and tracking home gardens",
+  "main": "index.html",
+  "scripts": {
+    "start": "live-server",
+    "dev": "live-server --port=3000"
+  },
+  "keywords": ["garden", "planner", "gardening", "plants", "agriculture"],
+  "author": "montaguez",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}
