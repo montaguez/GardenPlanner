@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garden Planner</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>🌱 Garden Planner</h1>
+        <nav>
+            <button id="plan-tab" class="tab-btn active">Plan</button>
+            <button id="schedule-tab" class="tab-btn">Schedule</button>
+            <button id="notes-tab" class="tab-btn">Notes</button>
+        </nav>
+    </header>
+
+    <main>
+        <div id="plan-view" class="view active">
+            <aside class="sidebar">
+                <h3>Plant Library</h3>
+                <div id="plant-list">
+                    <!-- Plants will be populated here -->
+                </div>
+            </aside>
+
+            <section class="garden-area">
+                <h3>Your Garden</h3>
+                <div id="garden-grid">
+                    <!-- Garden grid will be created here -->
+                </div>
+            </section>
+        </div>
+
+        <div id="schedule-view" class="view">
+            <h3>Planting Schedule</h3>
+            <div id="schedule-content">
+                <!-- Schedule content will go here -->
+            </div>
+        </div>
+
+        <div id="notes-view" class="view">
+            <h3>Garden Notes</h3>
+            <div id="notes-content">
+                <!-- Notes content will go here -->
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
