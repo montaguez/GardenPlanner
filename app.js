@@ -1,0 +1,154 @@
+class GardenPlanner {
+    constructor() {
+        this.garden = Array(8).fill().map(() => Array(10).fill(null));
+        this.plants = [
+            {
+                name: 'Tomato',
+                type: 'vegetable',
+                season: 'spring',
+                spacing: 2,
+                days: 70,
+                color: '#ff6b6b'
+            },
+            {
+                name: 'Lettuce',
+                type: 'leafy',
+                season: 'cool',
+                spacing: 1,
+                days: 45,
+                color: '#51cf66'
+            },
+            {
+                name: 'Carrot',
+                type: 'root',
+                season: 'cool',
+                spacing: 1,
+                days: 60,
+                color: '#ff8c42'
+            },
+            {
+                name: 'Bell Pepper',
+                type: 'vegetable',
+                season: 'warm',
+                spacing: 2,
+                days: 80,
+                color: '#ffd43b'
+            },
+            {
+                name: 'Spinach',
+                type: 'leafy',
+                season: 'cool',
+                spacing: 1,
+                days: 40,
+                color: '#40c057'
+            }
+        ];
+
+        this.init();
+    }
+
+    init() {
+        this.createGardenGrid();
+        this.populatePlantList();
+        this.setupTabNavigation();
+        this.setupDragAndDrop();
+    }
+
+    createGardenGrid() {
+        const gridContainer = document.getElementById('garden-grid');
+        gridContainer.innerHTML = '';
+
+        for (let row = 0; row < 8; row++) {
+            for (let col = 0; col < 10; col++) {
+                const cell = document.createElement('div');
+                cell.className = 'grid-cell';
+                cell.dataset.row = row;
+                cell.dataset.col = col;
+                gridContainer.appendChild(cell);
+            }
+        }
+    }
+
+    populatePlantList() {
+        const plantList = document.getElementById('plant-list');
+        plantList.innerHTML = '';
+
+        this.plants.forEach(plant => {
+            const plantItem = document.createElement('div');
+            plantItem.className = 'plant-item';
+            plantItem.draggable = true;
+            plantItem.dataset.plant = JSON.stringify(plant);
+
+            plantItem.innerHTML = `
+                <div class="plant-name">${plant.name}</div>
+                <div class="plant-info">${plant.days} days • ${plant.season}</div>
+            `;
+
+            plantList.appendChild(plantItem);
+        });
+    }
+
+    setupTabNavigation() {
+        const tabs = document.querySelectorAll('.tab-btn');
+        const views = document.querySelectorAll('.view');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                views.forEach(v => v.classList.remove('active'));
+
+                tab.classList.add('active');
+                const viewId = tab.id.replace('-tab', '-view');
+                document.getElementById(viewId).classList.add('active');
+            });
+        });
+    }
+
+    setupDragAndDrop() {
+        const plantItems = document.querySelectorAll('.plant-item');
+        const gridCells = document.querySelectorAll('.grid-cell');
+
+        plantItems.forEach(item => {
+            item.addEventListener('dragstart', (e) => {
+                e.dataTransfer.setData('text/plain', item.dataset.plant);
+                item.classList.add('dragging');
+            });
+
+            item.addEventListener('dragend', () => {
+                item.classList.remove('dragging');
+            });
+        });
+
+        gridCells.forEach(cell => {
+            cell.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                cell.style.background = '#c8e6c9';
+            });
+
+            cell.addEventListener('dragleave', () => {
+                cell.style.background = '';
+            });
+
+            cell.addEventListener('drop', (e) => {
+                e.preventDefault();
+                const plantData = JSON.parse(e.dataTransfer.getData('text/plain'));
+                this.plantInCell(cell, plantData);
+                cell.style.background = '';
+            });
+        });
+    }
+
+    plantInCell(cell, plant) {
+        const row = parseInt(cell.dataset.row);
+        const col = parseInt(cell.dataset.col);
+
+        this.garden[row][col] = plant;
+        cell.classList.add('planted');
+        cell.innerHTML = `<span style="color: ${plant.color}">${plant.name.charAt(0)}</span>`;
+        cell.title = `${plant.name} - ${plant.days} days`;
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    new GardenPlanner();
+});
