@@ -147,8 +147,69 @@ class GardenPlanner {
         cell.innerHTML = `<span style="color: ${plant.color}">${plant.name.charAt(0)}</span>`;
         cell.title = `${plant.name} - ${plant.days} days`;
     }
+
+    generatePlantingSchedule() {
+        const schedule = [];
+        const today = new Date();
+
+        this.plants.forEach(plant => {
+            const plantingDate = this.calculatePlantingDate(plant, today);
+            const harvestDate = new Date(plantingDate);
+            harvestDate.setDate(harvestDate.getDate() + plant.days);
+
+            schedule.push({
+                plant: plant.name,
+                plantDate: plantingDate.toLocaleDateString(),
+                harvestDate: harvestDate.toLocaleDateString(),
+                season: plant.season
+            });
+        });
+
+        return schedule.sort((a, b) => new Date(a.plantDate) - new Date(b.plantDate));
+    }
+
+    calculatePlantingDate(plant, baseDate) {
+        const seasonOffsets = {
+            'spring': 30,
+            'cool': 0,
+            'warm': 60
+        };
+
+        const plantDate = new Date(baseDate);
+        plantDate.setDate(plantDate.getDate() + (seasonOffsets[plant.season] || 0));
+        return plantDate;
+    }
+
+    renderSchedule() {
+        const scheduleContent = document.getElementById('schedule-content');
+        const schedule = this.generatePlantingSchedule();
+
+        scheduleContent.innerHTML = `
+            <div class="schedule-table">
+                <div class="schedule-header">
+                    <div>Plant</div>
+                    <div>Plant Date</div>
+                    <div>Harvest Date</div>
+                    <div>Season</div>
+                </div>
+                ${schedule.map(item => `
+                    <div class="schedule-row">
+                        <div class="plant-name">${item.plant}</div>
+                        <div>${item.plantDate}</div>
+                        <div>${item.harvestDate}</div>
+                        <div class="season-${item.season}">${item.season}</div>
+                    </div>
+                `).join('')}
+            </div>
+        `;
+    }
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    new GardenPlanner();
+    const planner = new GardenPlanner();
+
+    // Render schedule when tab is clicked
+    document.getElementById('schedule-tab').addEventListener('click', () => {
+        planner.renderSchedule();
+    });
 });

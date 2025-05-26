@@ -171,3 +171,62 @@ main {
     margin-bottom: 1.5rem;
     font-size: 1.5rem;
 }
+
+.schedule-table {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 100px;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.schedule-header {
+    display: contents;
+    font-weight: bold;
+    background: #f5f5f5;
+}
+
+.schedule-header > div {
+    padding: 0.8rem;
+    background: #f5f5f5;
+    border-radius: 4px;
+    color: #4CAF50;
+    font-weight: bold;
+}
+
+.schedule-row {
+    display: contents;
+}
+
+.schedule-row > div {
+    padding: 0.6rem;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: center;
+}
+
+.season-spring {
+    background: #e8f5e8;
+    color: #2e7d32;
+    padding: 0.2rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+.season-cool {
+    background: #e3f2fd;
+    color: #1976d2;
+    padding: 0.2rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+.season-warm {
+    background: #fff3e0;
+    color: #f57c00;
+    padding: 0.2rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    text-align: center;
+}
