@@ -203,13 +203,109 @@ class GardenPlanner {
             </div>
         `;
     }
+
+    initializeNotes() {
+        const notesContent = document.getElementById('notes-content');
+        notesContent.innerHTML = `
+            <div class="notes-section">
+                <div class="add-note">
+                    <textarea id="note-input" placeholder="Add a garden note..." rows="3"></textarea>
+                    <button id="add-note-btn" class="btn-primary">Add Note</button>
+                </div>
+                <div id="notes-list">
+                    <!-- Notes will appear here -->
+                </div>
+            </div>
+        `;
+
+        this.loadNotes();
+        this.setupNoteHandlers();
+    }
+
+    setupNoteHandlers() {
+        const addBtn = document.getElementById('add-note-btn');
+        const noteInput = document.getElementById('note-input');
+
+        addBtn.addEventListener('click', () => {
+            const noteText = noteInput.value.trim();
+            if (noteText) {
+                this.addNote(noteText);
+                noteInput.value = '';
+            }
+        });
+
+        noteInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && e.ctrlKey) {
+                addBtn.click();
+            }
+        });
+    }
+
+    addNote(text) {
+        const notes = this.getNotes();
+        const newNote = {
+            id: Date.now(),
+            text: text,
+            date: new Date().toLocaleDateString(),
+            timestamp: new Date().toLocaleTimeString()
+        };
+
+        notes.unshift(newNote);
+        this.saveNotes(notes);
+        this.renderNotes();
+    }
+
+    getNotes() {
+        return JSON.parse(localStorage.getItem('garden-notes') || '[]');
+    }
+
+    saveNotes(notes) {
+        localStorage.setItem('garden-notes', JSON.stringify(notes));
+    }
+
+    loadNotes() {
+        this.renderNotes();
+    }
+
+    renderNotes() {
+        const notesList = document.getElementById('notes-list');
+        const notes = this.getNotes();
+
+        if (notes.length === 0) {
+            notesList.innerHTML = '<p class="no-notes">No garden notes yet. Start tracking your progress!</p>';
+            return;
+        }
+
+        notesList.innerHTML = notes.map(note => `
+            <div class="note-item" data-id="${note.id}">
+                <div class="note-content">${note.text}</div>
+                <div class="note-meta">
+                    <span class="note-date">${note.date} at ${note.timestamp}</span>
+                    <button class="delete-note" onclick="planner.deleteNote(${note.id})">×</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    deleteNote(id) {
+        const notes = this.getNotes().filter(note => note.id !== id);
+        this.saveNotes(notes);
+        this.renderNotes();
+    }
 }
 
+let planner;
+
 document.addEventListener('DOMContentLoaded', () => {
-    const planner = new GardenPlanner();
+    planner = new GardenPlanner();
 
     // Render schedule when tab is clicked
     document.getElementById('schedule-tab').addEventListener('click', () => {
         planner.renderSchedule();
+    });
+
+    // Initialize notes when tab is clicked
+    document.getElementById('notes-tab').addEventListener('click', () => {
+        planner.initializeNotes();
     });
 });
