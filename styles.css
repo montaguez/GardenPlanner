@@ -130,12 +130,13 @@ main {
 }
 
 .plant-item {
-    background: #f0f8f0;
+    background: linear-gradient(135deg, #f0f8f0, #ffffff);
     padding: 0.8rem;
-    border-radius: 4px;
+    border-radius: 6px;
     border-left: 4px solid #4CAF50;
     cursor: grab;
-    transition: transform 0.2s;
+    transition: all 0.2s;
+    border: 1px solid #e8f5e8;
 }
 
 .plant-item:hover {

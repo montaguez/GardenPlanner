@@ -41,6 +41,46 @@ class GardenPlanner {
                 spacing: 1,
                 days: 40,
                 color: '#40c057'
+            },
+            {
+                name: 'Cucumber',
+                type: 'vine',
+                season: 'warm',
+                spacing: 3,
+                days: 55,
+                color: '#37b24d'
+            },
+            {
+                name: 'Radish',
+                type: 'root',
+                season: 'cool',
+                spacing: 1,
+                days: 25,
+                color: '#e03131'
+            },
+            {
+                name: 'Basil',
+                type: 'herb',
+                season: 'warm',
+                spacing: 1,
+                days: 60,
+                color: '#51cf66'
+            },
+            {
+                name: 'Onion',
+                type: 'bulb',
+                season: 'cool',
+                spacing: 1,
+                days: 90,
+                color: '#f59f00'
+            },
+            {
+                name: 'Zucchini',
+                type: 'squash',
+                season: 'warm',
+                spacing: 4,
+                days: 50,
+                color: '#74c0fc'
             }
         ];
 
@@ -80,8 +120,8 @@ class GardenPlanner {
             plantItem.dataset.plant = JSON.stringify(plant);
 
             plantItem.innerHTML = `
-                <div class="plant-name">${plant.name}</div>
-                <div class="plant-info">${plant.days} days • ${plant.season}</div>
+                <div class="plant-name" style="color: ${plant.color}">${plant.name}</div>
+                <div class="plant-info">${plant.days} days • ${plant.season} • ${plant.type}</div>
             `;
 
             plantList.appendChild(plantItem);
